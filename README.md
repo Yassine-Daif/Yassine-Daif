@@ -1,3 +1,5 @@
+<sub><i>Hi, I'm Yassine, a computer science student who learns by building things. These days it's mostly <a href="https://meriz.fr">Meriz</a>, a free tool to design databases and get the SQL.</i></sub>
+
 ### Salut, moi c'est Yassine
 
 Étudiant en informatique, j'apprends surtout en construisant des choses et en cassant pas mal d'autres en chemin. J'aime quand un outil est simple à prendre en main, et quand il rend service aux gens qui l'utilisent.
