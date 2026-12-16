@@ -19,4 +19,4 @@ En ce moment, je passe la plupart de mon temps sur [Meriz](https://meriz.fr), un
 
 Je découvre GitHub un peu plus chaque jour, ses recoins et ses petits succès cachés. Alors oui, certains badges de ce profil ont été obtenus exprès, juste pour voir comment ça marche. Autant jouer le jeu.
 
-Un bug, une idée, ou juste envie de dire bonjour ? Passe par [ici](https://meriz.fr/contact.html).
+Un bug, une idée pour Meriz, ou juste envie de dire bonjour ? Passe par [ici](https://meriz.fr/contact.html).
