@@ -1,0 +1,53 @@
+name: Serpent de mer
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assets/serpent-cadre.svg
+      - scripts/serpent.mjs
+      - .github/workflows/serpent.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: serpent
+  cancel-in-progress: true
+
+jobs:
+  serpent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Générer le serpent aux couleurs du carnet
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/serpent-brut.svg?color_snake=#b5523b&color_dots=#e9dcc3,#bcd0dc,#8fb0c8,#4a7a9c,#1a394f
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Poser le serpent dans le cadre
+        run: |
+          node scripts/serpent.mjs assets/serpent-cadre.svg dist/serpent-brut.svg dist/serpent.svg
+          rm dist/serpent-brut.svg
+
+      - name: Publier sur la branche output
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+          jekyll: false
+          commit_message: Met à jour le serpent de mer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
